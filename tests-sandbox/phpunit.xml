@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sandbox-Tests. Aufruf und API-Key: siehe SandboxTestCase.php -->
+<!-- Die Reihenfolge der Dateien ist gewollt: zuerst die Vollständigkeitsprüfung, dann die Abläufe. -->
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.6/phpunit.xsd"
+         bootstrap="bootstrap.php"
+         colors="true"
+         stopOnFailure="false">
+  <testsuites>
+    <testsuite name="sandbox">
+      <file>CoverageTest.php</file>
+      <file>QuotationsTest.php</file>
+      <file>OrdersTest.php</file>
+      <file>InvoicesTest.php</file>
+      <file>DangerousGoodsTest.php</file>
+    </testsuite>
+  </testsuites>
+  <php>
+    <ini name="error_reporting" value="E_ALL"/>
+  </php>
+</phpunit>

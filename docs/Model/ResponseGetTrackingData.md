@@ -1,4 +1,4 @@
-# # ResponseGetTrackingData
+# ResponseGetTrackingData
 
 ## Properties
 

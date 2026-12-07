@@ -1,6 +1,6 @@
 # kruegge82\cargoboard\OrdersApi
 
-
+Book, retrieve, cancel and track transport orders; print labels and order confirmations.
 
 All URIs are relative to https://api-sandbox.cargoboard.com, except if the operation defines another base path.
 
@@ -8,7 +8,7 @@ All URIs are relative to https://api-sandbox.cargoboard.com, except if the opera
 | ------------- | ------------- | ------------- |
 | [**cancelAnOrder()**](OrdersApi.md#cancelAnOrder) | **POST** /v1/orders/{id}/cancel | Cancel an Order |
 | [**getAnOrder()**](OrdersApi.md#getAnOrder) | **GET** /v1/orders/{id} | Get an Order |
-| [**getOrders()**](OrdersApi.md#getOrders) | **GET** /v1/orders | Get orders |
+| [**getOrders()**](OrdersApi.md#getOrders) | **GET** /v1/orders | List orders |
 | [**getTrackingInformationForAnOrder()**](OrdersApi.md#getTrackingInformationForAnOrder) | **GET** /v1/orders/{id}/tracking | Get tracking information for an Order |
 | [**placeAnOrder()**](OrdersApi.md#placeAnOrder) | **POST** /v1/orders | Place an Order |
 | [**printConfirmationForAnOrder()**](OrdersApi.md#printConfirmationForAnOrder) | **GET** /v1/orders/{id}/print-confirmation | Print confirmation for an Order |
@@ -23,7 +23,7 @@ cancelAnOrder($id): \kruegge82\cargoboard\Model\ResponseCancelOrder
 
 Cancel an Order
 
-Authorization with customer token (XApiKey) or user token (Bearer). Header x-api-key required as cancellation token. For value of id parameter, CUID or reference of order are accepted.
+Cancels an order. `data.status` in the response is `ACCEPTED` if the order is cancelled (or was already cancelled), or `REJECTED` if it cannot be cancelled in its current state.
 
 ### Example
 
@@ -44,7 +44,7 @@ $apiInstance = new kruegge82\cargoboard\Api\OrdersApi(
     new GuzzleHttp\Client(),
     $config
 );
-$id = 'id_example'; // string
+$id = 'id_example'; // string | Order ID (`data.id`) or Cargoboard shipment reference (`data.reference`).
 
 try {
     $result = $apiInstance->cancelAnOrder($id);
@@ -58,7 +58,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **id** | **string**|  | |
+| **id** | **string**| Order ID (&#x60;data.id&#x60;) or Cargoboard shipment reference (&#x60;data.reference&#x60;). | |
 
 ### Return type
 
@@ -80,12 +80,12 @@ try {
 ## `getAnOrder()`
 
 ```php
-getAnOrder($id)
+getAnOrder($id): \kruegge82\cargoboard\Model\ResponseGetOrder
 ```
 
 Get an Order
 
-Authorization with x-api-key.
+Returns a single order.
 
 ### Example
 
@@ -106,10 +106,11 @@ $apiInstance = new kruegge82\cargoboard\Api\OrdersApi(
     new GuzzleHttp\Client(),
     $config
 );
-$id = 'id_example'; // string | CUID or reference of order
+$id = 'id_example'; // string | Order ID (`data.id`) or Cargoboard shipment reference (`data.reference`).
 
 try {
-    $apiInstance->getAnOrder($id);
+    $result = $apiInstance->getAnOrder($id);
+    print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->getAnOrder: ', $e->getMessage(), PHP_EOL;
 }
@@ -119,11 +120,11 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **id** | **string**| CUID or reference of order | |
+| **id** | **string**| Order ID (&#x60;data.id&#x60;) or Cargoboard shipment reference (&#x60;data.reference&#x60;). | |
 
 ### Return type
 
-void (empty response body)
+[**\kruegge82\cargoboard\Model\ResponseGetOrder**](../Model/ResponseGetOrder.md)
 
 ### Authorization
 
@@ -132,7 +133,7 @@ void (empty response body)
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: Not defined
+- **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -144,9 +145,9 @@ void (empty response body)
 getOrders($take, $cursor, $order_by, $filter, $filter_operator, $total): \kruegge82\cargoboard\Model\ResponseGetOrdersForCustomer
 ```
 
-Get orders
+List orders
 
-This endpoint is used to Get orders.
+Returns your orders as a paginated list. Supports paging, sorting and filtering. The `links` array contains `next` / `previous` page links — see [Filtering and Searching](https://docs.cargoboard.com/reference/filtering-and-searching).
 
 ### Example
 
@@ -167,12 +168,12 @@ $apiInstance = new kruegge82\cargoboard\Api\OrdersApi(
     new GuzzleHttp\Client(),
     $config
 );
-$take = 50; // int | Quantity of orders to take
-$cursor = 3.4; // float | Cursor for next page of orders
-$order_by = array('order_by_example'); // string[] | Order results by properties
-$filter = array('filter_example'); // string[] | Filter results by properties
-$filter_operator = 'AND'; // string | Filter operator. Possible values [AND, OR]
-$total = false; // bool | Get total quantity of orders
+$take = 56; // int | Number of results per page (max. 50). Required.
+$cursor = 3.4; // float | Cursor for the next page — take the value from the previous response.
+$order_by = array('order_by_example'); // string[] | Sort order: `sequence` (ascending, default) or `-sequence` (descending). Other values return `422`.
+$filter = array('filter_example'); // string[] | Filter expression `<field><operator><value>`, e.g. `product=STANDARD` or `createdAt>=2026-01-01`. Operators: `=`, `!=`, `<`, `<=`, `>`, `>=`, `~` (contains). Use `|` for OR on one field, e.g. `status=INITIALIZED|CREATED`. See [Filtering and Searching](https://docs.cargoboard.com/reference/filtering-and-searching). Allowed fields: see [Filtering and Searching](https://docs.cargoboard.com/reference/filtering-and-searching#filterable-fields).
+$filter_operator = 'AND'; // string | How multiple filters are combined: `AND` (default) or `OR`.
+$total = false; // bool | Set to `true` to include the total number of results.
 
 try {
     $result = $apiInstance->getOrders($take, $cursor, $order_by, $filter, $filter_operator, $total);
@@ -186,12 +187,12 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **take** | **int**| Quantity of orders to take | [optional] [default to 50] |
-| **cursor** | **float**| Cursor for next page of orders | [optional] |
-| **order_by** | [**string[]**](../Model/string.md)| Order results by properties | [optional] |
-| **filter** | [**string[]**](../Model/string.md)| Filter results by properties | [optional] |
-| **filter_operator** | **string**| Filter operator. Possible values [AND, OR] | [optional] [default to &#39;AND&#39;] |
-| **total** | **bool**| Get total quantity of orders | [optional] [default to false] |
+| **take** | **int**| Number of results per page (max. 50). Required. | |
+| **cursor** | **float**| Cursor for the next page — take the value from the previous response. | [optional] |
+| **order_by** | [**string[]**](../Model/string.md)| Sort order: &#x60;sequence&#x60; (ascending, default) or &#x60;-sequence&#x60; (descending). Other values return &#x60;422&#x60;. | [optional] |
+| **filter** | [**string[]**](../Model/string.md)| Filter expression &#x60;&lt;field&gt;&lt;operator&gt;&lt;value&gt;&#x60;, e.g. &#x60;product&#x3D;STANDARD&#x60; or &#x60;createdAt&gt;&#x3D;2026-01-01&#x60;. Operators: &#x60;&#x3D;&#x60;, &#x60;!&#x3D;&#x60;, &#x60;&lt;&#x60;, &#x60;&lt;&#x3D;&#x60;, &#x60;&gt;&#x60;, &#x60;&gt;&#x3D;&#x60;, &#x60;~&#x60; (contains). Use &#x60;|&#x60; for OR on one field, e.g. &#x60;status&#x3D;INITIALIZED|CREATED&#x60;. See [Filtering and Searching](https://docs.cargoboard.com/reference/filtering-and-searching). Allowed fields: see [Filtering and Searching](https://docs.cargoboard.com/reference/filtering-and-searching#filterable-fields). | [optional] |
+| **filter_operator** | **string**| How multiple filters are combined: &#x60;AND&#x60; (default) or &#x60;OR&#x60;. | [optional] [default to &#39;AND&#39;] |
+| **total** | **bool**| Set to &#x60;true&#x60; to include the total number of results. | [optional] [default to false] |
 
 ### Return type
 
@@ -218,7 +219,7 @@ getTrackingInformationForAnOrder($id): \kruegge82\cargoboard\Model\ResponseGetTr
 
 Get tracking information for an Order
 
-Authorization with customer token (XApiKey) or user token (Bearer). For value of id parameter, CUID or reference of order are accepted.
+Returns the tracking information of an order. For real-time updates, use the [Track & Trace webhook](https://docs.cargoboard.com/reference/track-trace-shipment-status).
 
 ### Example
 
@@ -239,7 +240,7 @@ $apiInstance = new kruegge82\cargoboard\Api\OrdersApi(
     new GuzzleHttp\Client(),
     $config
 );
-$id = 'id_example'; // string
+$id = 'id_example'; // string | Order ID (`data.id`) or Cargoboard shipment reference (`data.reference`).
 
 try {
     $result = $apiInstance->getTrackingInformationForAnOrder($id);
@@ -253,7 +254,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **id** | **string**|  | |
+| **id** | **string**| Order ID (&#x60;data.id&#x60;) or Cargoboard shipment reference (&#x60;data.reference&#x60;). | |
 
 ### Return type
 
@@ -275,12 +276,12 @@ try {
 ## `placeAnOrder()`
 
 ```php
-placeAnOrder($create_order): \kruegge82\cargoboard\Model\ResponseCreateOrder
+placeAnOrder($create_order, $x_transport_type_parcel_is_active): \kruegge82\cargoboard\Model\ResponseCreateOrder
 ```
 
 Place an Order
 
-Authorization with customer token (XApiKey) or user token (Bearer). Orders placed on this endpoint need confirmation for authorization different than wih XApiKey that is customers tokenApi.
+Books a transport order. The response contains the order ID (`data.id`), the Cargoboard shipment reference (`data.reference`), the price and links for follow-up actions such as labels, confirmation, tracking and cancellation.  **Production:** every order is executed and billed — test in the [sandbox](https://docs.cargoboard.com/reference/test-and-production-system) first.  Guides: [Shipper and Consignee Information](https://docs.cargoboard.com/reference/address-fields), [Package types](https://docs.cargoboard.com/reference/lines-packagetypes-and-content), [Shipment Products](https://docs.cargoboard.com/reference/choose-transport-type), [Dangerous Goods](https://docs.cargoboard.com/reference/dangerous-goods).
 
 ### Example
 
@@ -302,9 +303,10 @@ $apiInstance = new kruegge82\cargoboard\Api\OrdersApi(
     $config
 );
 $create_order = new \kruegge82\cargoboard\Model\CreateOrder(); // \kruegge82\cargoboard\Model\CreateOrder
+$x_transport_type_parcel_is_active = true; // string | Set to `true` (or `1` / `yes`) to book a parcel shipment instead of freight. See [Parcel Shipments](https://docs.cargoboard.com/reference/book-parcel-shipments).
 
 try {
-    $result = $apiInstance->placeAnOrder($create_order);
+    $result = $apiInstance->placeAnOrder($create_order, $x_transport_type_parcel_is_active);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling OrdersApi->placeAnOrder: ', $e->getMessage(), PHP_EOL;
@@ -316,6 +318,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **create_order** | [**\kruegge82\cargoboard\Model\CreateOrder**](../Model/CreateOrder.md)|  | |
+| **x_transport_type_parcel_is_active** | **string**| Set to &#x60;true&#x60; (or &#x60;1&#x60; / &#x60;yes&#x60;) to book a parcel shipment instead of freight. See [Parcel Shipments](https://docs.cargoboard.com/reference/book-parcel-shipments). | [optional] |
 
 ### Return type
 
@@ -342,7 +345,7 @@ printConfirmationForAnOrder($id): string
 
 Print confirmation for an Order
 
-Authorization with customer token (XApiKey) or user token (Bearer). For value of id parameter, CUID or reference of order are accepted.
+Returns the order confirmation as a PDF. Available for orders with status `CREATED`.
 
 ### Example
 
@@ -363,7 +366,7 @@ $apiInstance = new kruegge82\cargoboard\Api\OrdersApi(
     new GuzzleHttp\Client(),
     $config
 );
-$id = 'id_example'; // string
+$id = 'id_example'; // string | Order ID (`data.id`) or Cargoboard shipment reference (`data.reference`).
 
 try {
     $result = $apiInstance->printConfirmationForAnOrder($id);
@@ -377,7 +380,7 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **id** | **string**|  | |
+| **id** | **string**| Order ID (&#x60;data.id&#x60;) or Cargoboard shipment reference (&#x60;data.reference&#x60;). | |
 
 ### Return type
 
@@ -404,7 +407,7 @@ printShipmentLabelForAnOrder($id, $format): string
 
 Print shipment label for an Order
 
-Authorization with customer token (XApiKey) or user token (Bearer). For value of id parameter, CUID or reference of order are accepted.
+Returns the shipping labels of an order as a PDF.
 
 ### Example
 
@@ -425,8 +428,8 @@ $apiInstance = new kruegge82\cargoboard\Api\OrdersApi(
     new GuzzleHttp\Client(),
     $config
 );
-$id = 'id_example'; // string
-$format = 'format_example'; // string | Format of document
+$id = 'id_example'; // string | Order ID (`data.id`) or Cargoboard shipment reference (`data.reference`).
+$format = 'format_example'; // string | Label format: `A4` or `A6`. Default: `A4`, for parcel shipments `A6`.
 
 try {
     $result = $apiInstance->printShipmentLabelForAnOrder($id, $format);
@@ -440,8 +443,8 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **id** | **string**|  | |
-| **format** | **string**| Format of document | [optional] |
+| **id** | **string**| Order ID (&#x60;data.id&#x60;) or Cargoboard shipment reference (&#x60;data.reference&#x60;). | |
+| **format** | **string**| Label format: &#x60;A4&#x60; or &#x60;A6&#x60;. Default: &#x60;A4&#x60;, for parcel shipments &#x60;A6&#x60;. | [optional] |
 
 ### Return type
 

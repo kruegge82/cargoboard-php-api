@@ -1,6 +1,6 @@
 {
     "name": "kruegge82/cargoboard",
-    "description": "&lt;h4&gt;Authentication.&lt;/h4&gt; &lt;p&gt;Authentication is done with X-API-KEY. You can request a key via mail to api@cargoboard.com.",
+    "description": "Get binding freight prices, book shipments, print labels, track orders and retrieve invoices.  **Authentication:** send your API key in the `X-API-KEY` header. Your production key works in the sandbox and in production. Request a key from Patrick at [api@cargoboard.com](mailto:api@cargoboard.com) — he replies quickly.  Guides and examples: [docs.cargoboard.com](https://docs.cargoboard.com)",
     "keywords": [
         "openapitools",
         "openapi-generator",
@@ -23,8 +23,9 @@
         "ext-curl": "*",
         "ext-json": "*",
         "ext-mbstring": "*",
-        "guzzlehttp/guzzle": "^7.3",
-        "guzzlehttp/psr7": "^1.7 || ^2.0"
+        "guzzlehttp/guzzle": "^7.3 || ^8.0",
+        "guzzlehttp/psr7": "^1.7 || ^2.0 || ^3.0",
+        "psr/http-client": "^1.0"
     },
     "require-dev": {
         "phpunit/phpunit": "^8.0 || ^9.0",

@@ -1,4 +1,4 @@
-# # HateoasLink
+# HateoasLink
 
 ## Properties
 

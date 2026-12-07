@@ -1,9 +1,9 @@
-# # OrderId
+# OrderId
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **string** | Id of order related to Easybill Invoice. |
+**id** | **string** | ID of an order covered by the invoice. |
 
 [[Back to Model list]](../../README.md#models) [[Back to API list]](../../README.md#endpoints) [[Back to README]](../../README.md)

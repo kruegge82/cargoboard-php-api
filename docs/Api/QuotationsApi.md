@@ -1,6 +1,6 @@
 # kruegge82\cargoboard\QuotationsApi
 
-
+Request binding prices for shipments and book them.
 
 All URIs are relative to https://api-sandbox.cargoboard.com, except if the operation defines another base path.
 
@@ -8,19 +8,19 @@ All URIs are relative to https://api-sandbox.cargoboard.com, except if the opera
 | ------------- | ------------- | ------------- |
 | [**bookAnOrderBasedOnAQuotation()**](QuotationsApi.md#bookAnOrderBasedOnAQuotation) | **POST** /v1/quotations/{id}/book | Book an Order Based on a Quotation |
 | [**getAQuotation()**](QuotationsApi.md#getAQuotation) | **GET** /v1/quotations/{id} | Get a Quotation |
-| [**getQuotations()**](QuotationsApi.md#getQuotations) | **GET** /v1/quotations | Get quotations |
+| [**getQuotations()**](QuotationsApi.md#getQuotations) | **GET** /v1/quotations | List quotations |
 | [**placeAQuotation()**](QuotationsApi.md#placeAQuotation) | **POST** /v1/quotations | Place a Quotation |
 
 
 ## `bookAnOrderBasedOnAQuotation()`
 
 ```php
-bookAnOrderBasedOnAQuotation($id, $create_order): \kruegge82\cargoboard\Model\ResponseCreateOrder
+bookAnOrderBasedOnAQuotation($id, $create_order, $x_transport_type_parcel_is_active): \kruegge82\cargoboard\Model\ResponseCreateOrder
 ```
 
 Book an Order Based on a Quotation
 
-This endpoint is used to Book an Order Based on a Quotation.
+Books a transport order based on an existing quotation. Send the complete order in the request body — the same body as for [Place an Order](https://docs.cargoboard.com/reference/place-an-order); the price is calculated from this body.  **Production:** every order is executed and billed — test in the [sandbox](https://docs.cargoboard.com/reference/test-and-production-system) first.
 
 ### Example
 
@@ -41,11 +41,12 @@ $apiInstance = new kruegge82\cargoboard\Api\QuotationsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$id = 'id_example'; // string
+$id = 'id_example'; // string | Quotation ID (`data.id` from Place a Quotation).
 $create_order = new \kruegge82\cargoboard\Model\CreateOrder(); // \kruegge82\cargoboard\Model\CreateOrder
+$x_transport_type_parcel_is_active = true; // string | Set to `true` (or `1` / `yes`) to book a parcel shipment instead of freight. See [Parcel Shipments](https://docs.cargoboard.com/reference/book-parcel-shipments).
 
 try {
-    $result = $apiInstance->bookAnOrderBasedOnAQuotation($id, $create_order);
+    $result = $apiInstance->bookAnOrderBasedOnAQuotation($id, $create_order, $x_transport_type_parcel_is_active);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling QuotationsApi->bookAnOrderBasedOnAQuotation: ', $e->getMessage(), PHP_EOL;
@@ -56,8 +57,9 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **id** | **string**|  | |
+| **id** | **string**| Quotation ID (&#x60;data.id&#x60; from Place a Quotation). | |
 | **create_order** | [**\kruegge82\cargoboard\Model\CreateOrder**](../Model/CreateOrder.md)|  | |
+| **x_transport_type_parcel_is_active** | **string**| Set to &#x60;true&#x60; (or &#x60;1&#x60; / &#x60;yes&#x60;) to book a parcel shipment instead of freight. See [Parcel Shipments](https://docs.cargoboard.com/reference/book-parcel-shipments). | [optional] |
 
 ### Return type
 
@@ -79,12 +81,12 @@ try {
 ## `getAQuotation()`
 
 ```php
-getAQuotation($id)
+getAQuotation($id): \kruegge82\cargoboard\Model\ResponseGetQuotation
 ```
 
 Get a Quotation
 
-Authorization with x-api-key.
+Returns a single quotation.
 
 ### Example
 
@@ -105,10 +107,11 @@ $apiInstance = new kruegge82\cargoboard\Api\QuotationsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$id = 'id_example'; // string
+$id = 'id_example'; // string | Quotation ID (`data.id` from Place a Quotation).
 
 try {
-    $apiInstance->getAQuotation($id);
+    $result = $apiInstance->getAQuotation($id);
+    print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling QuotationsApi->getAQuotation: ', $e->getMessage(), PHP_EOL;
 }
@@ -118,11 +121,11 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **id** | **string**|  | |
+| **id** | **string**| Quotation ID (&#x60;data.id&#x60; from Place a Quotation). | |
 
 ### Return type
 
-void (empty response body)
+[**\kruegge82\cargoboard\Model\ResponseGetQuotation**](../Model/ResponseGetQuotation.md)
 
 ### Authorization
 
@@ -131,7 +134,7 @@ void (empty response body)
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: Not defined
+- **Accept**: `application/json`
 
 [[Back to top]](#) [[Back to API list]](../../README.md#endpoints)
 [[Back to Model list]](../../README.md#models)
@@ -143,9 +146,9 @@ void (empty response body)
 getQuotations($take, $cursor, $order_by, $filter, $filter_operator, $total): \kruegge82\cargoboard\Model\ResponseGetQuotations
 ```
 
-Get quotations
+List quotations
 
-This endpoint is used to Get quotations.
+Returns your quotations as a paginated list. Supports paging, sorting and filtering. The `links` array contains `next` / `previous` page links — see [Filtering and Searching](https://docs.cargoboard.com/reference/filtering-and-searching).
 
 ### Example
 
@@ -166,12 +169,12 @@ $apiInstance = new kruegge82\cargoboard\Api\QuotationsApi(
     new GuzzleHttp\Client(),
     $config
 );
-$take = 50; // int | Quantity of quotations to take
-$cursor = 3.4; // float | Cursor for next page of quotations
-$order_by = array('order_by_example'); // string[] | Order results by properties
-$filter = array('filter_example'); // string[] | Filter results by properties
-$filter_operator = 'AND'; // string | Filter operator. Possible values [AND, OR]
-$total = false; // bool | Get total quantity of quotations
+$take = 56; // int | Number of results per page (max. 50). Always set this parameter.
+$cursor = 3.4; // float | Cursor for the next page — take the value from the previous response.
+$order_by = array('order_by_example'); // string[] | Sort order: `sequence` (ascending, default) or `-sequence` (descending). Other values return `422`.
+$filter = array('filter_example'); // string[] | Filter expression `<field><operator><value>`, e.g. `product=STANDARD` or `createdAt>=2026-01-01`. Operators: `=`, `!=`, `<`, `<=`, `>`, `>=`, `~` (contains). Use `|` for OR on one field, e.g. `status=INITIALIZED|CREATED`. See [Filtering and Searching](https://docs.cargoboard.com/reference/filtering-and-searching). Allowed fields: see [Filtering and Searching](https://docs.cargoboard.com/reference/filtering-and-searching#filterable-fields).
+$filter_operator = 'AND'; // string | How multiple filters are combined: `AND` (default) or `OR`.
+$total = false; // bool | Set to `true` to include the total number of results.
 
 try {
     $result = $apiInstance->getQuotations($take, $cursor, $order_by, $filter, $filter_operator, $total);
@@ -185,12 +188,12 @@ try {
 
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
-| **take** | **int**| Quantity of quotations to take | [optional] [default to 50] |
-| **cursor** | **float**| Cursor for next page of quotations | [optional] |
-| **order_by** | [**string[]**](../Model/string.md)| Order results by properties | [optional] |
-| **filter** | [**string[]**](../Model/string.md)| Filter results by properties | [optional] |
-| **filter_operator** | **string**| Filter operator. Possible values [AND, OR] | [optional] [default to &#39;AND&#39;] |
-| **total** | **bool**| Get total quantity of quotations | [optional] [default to false] |
+| **take** | **int**| Number of results per page (max. 50). Always set this parameter. | [optional] |
+| **cursor** | **float**| Cursor for the next page — take the value from the previous response. | [optional] |
+| **order_by** | [**string[]**](../Model/string.md)| Sort order: &#x60;sequence&#x60; (ascending, default) or &#x60;-sequence&#x60; (descending). Other values return &#x60;422&#x60;. | [optional] |
+| **filter** | [**string[]**](../Model/string.md)| Filter expression &#x60;&lt;field&gt;&lt;operator&gt;&lt;value&gt;&#x60;, e.g. &#x60;product&#x3D;STANDARD&#x60; or &#x60;createdAt&gt;&#x3D;2026-01-01&#x60;. Operators: &#x60;&#x3D;&#x60;, &#x60;!&#x3D;&#x60;, &#x60;&lt;&#x60;, &#x60;&lt;&#x3D;&#x60;, &#x60;&gt;&#x60;, &#x60;&gt;&#x3D;&#x60;, &#x60;~&#x60; (contains). Use &#x60;|&#x60; for OR on one field, e.g. &#x60;status&#x3D;INITIALIZED|CREATED&#x60;. See [Filtering and Searching](https://docs.cargoboard.com/reference/filtering-and-searching). Allowed fields: see [Filtering and Searching](https://docs.cargoboard.com/reference/filtering-and-searching#filterable-fields). | [optional] |
+| **filter_operator** | **string**| How multiple filters are combined: &#x60;AND&#x60; (default) or &#x60;OR&#x60;. | [optional] [default to &#39;AND&#39;] |
+| **total** | **bool**| Set to &#x60;true&#x60; to include the total number of results. | [optional] [default to false] |
 
 ### Return type
 
@@ -212,12 +215,12 @@ try {
 ## `placeAQuotation()`
 
 ```php
-placeAQuotation($create_quotation): \kruegge82\cargoboard\Model\ResponseCreateQuotation
+placeAQuotation($create_quotation, $x_transport_type_parcel_is_active): \kruegge82\cargoboard\Model\ResponseCreateQuotation
 ```
 
 Place a Quotation
 
-This endpoint is used to place a Quotation for a shipment.
+Returns a binding price, the transit time and the delivery window for a shipment. To book it, call [Book an Order Based on a Quotation](https://docs.cargoboard.com/reference/book-an-order-based-on-a-quotation) with the returned `data.id`.  Guides: [Shipper and Consignee Information](https://docs.cargoboard.com/reference/address-fields), [Package types](https://docs.cargoboard.com/reference/lines-packagetypes-and-content), [Shipment Products](https://docs.cargoboard.com/reference/choose-transport-type), [Dangerous Goods](https://docs.cargoboard.com/reference/dangerous-goods).
 
 ### Example
 
@@ -239,9 +242,10 @@ $apiInstance = new kruegge82\cargoboard\Api\QuotationsApi(
     $config
 );
 $create_quotation = new \kruegge82\cargoboard\Model\CreateQuotation(); // \kruegge82\cargoboard\Model\CreateQuotation
+$x_transport_type_parcel_is_active = true; // string | Set to `true` (or `1` / `yes`) to book a parcel shipment instead of freight. See [Parcel Shipments](https://docs.cargoboard.com/reference/book-parcel-shipments).
 
 try {
-    $result = $apiInstance->placeAQuotation($create_quotation);
+    $result = $apiInstance->placeAQuotation($create_quotation, $x_transport_type_parcel_is_active);
     print_r($result);
 } catch (Exception $e) {
     echo 'Exception when calling QuotationsApi->placeAQuotation: ', $e->getMessage(), PHP_EOL;
@@ -253,6 +257,7 @@ try {
 | Name | Type | Description  | Notes |
 | ------------- | ------------- | ------------- | ------------- |
 | **create_quotation** | [**\kruegge82\cargoboard\Model\CreateQuotation**](../Model/CreateQuotation.md)|  | |
+| **x_transport_type_parcel_is_active** | **string**| Set to &#x60;true&#x60; (or &#x60;1&#x60; / &#x60;yes&#x60;) to book a parcel shipment instead of freight. See [Parcel Shipments](https://docs.cargoboard.com/reference/book-parcel-shipments). | [optional] |
 
 ### Return type
 
