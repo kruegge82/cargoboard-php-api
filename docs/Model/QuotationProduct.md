@@ -5,8 +5,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **string** | The id of product. |
-**product** | **string** | The product. Possible values: DIRECT, EXPRESS, EXPRESS_8, EXPRESS_10, EXPRESS_12, EXPRESS_16, FIX, FIX_8, FIX_10, FIX_12, FIX_16, STANDARD. |
-**truck_type** | **string** | Vehicle type (only for non-groupage shipments). Truck type of order. Possible values DIRECT_BUS_PLANE, DIRECT_BUS_PLANE_XXL, DIRECT_TRUCK_7_5, DIRECT_TRUCK_12, DIRECT_TRUCK_40 | [optional]
+**product** | **string** | The product. |
+**truck_type** | **string** | Vehicle used for direct loads, e.g. &#x60;DIRECT_BUS&#x60; or &#x60;DIRECT_TRUCK_40&#x60;. | [optional]
 **price** | [**\kruegge82\cargoboard\Model\Price**](Price.md) |  |
 **price_standard** | [**\kruegge82\cargoboard\Model\Price**](Price.md) |  | [optional]
 **pickup_on** | **\DateTime** |  |
@@ -16,7 +16,7 @@ Name | Type | Description | Notes
 **delivery** | [**\kruegge82\cargoboard\Model\Delivery**](Delivery.md) |  |
 **cost_items** | [**\kruegge82\cargoboard\Model\CostItemProduct[]**](CostItemProduct.md) |  |
 **co2_emission** | [**\kruegge82\cargoboard\Model\CO2Emission**](CO2Emission.md) | CO2Emission details. |
-**transport_type** | **string** | Transport type, e.g. &#x60;GROUPAGE&#x60;. | [optional]
+**transport_type** | **string** | &#x60;GROUPAGE&#x60;, &#x60;PART_LOAD&#x60; or &#x60;DIRECT&#x60;. | [optional]
 **estimated_time_window** | [**\kruegge82\cargoboard\Model\QuotationProductEstimatedTimeWindow**](QuotationProductEstimatedTimeWindow.md) |  | [optional]
 **pickup_window_in_business_days** | **float** | Pickup window in business days. | [optional]
 

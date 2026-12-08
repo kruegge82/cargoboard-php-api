@@ -1,6 +1,6 @@
 # kruegge82\cargoboard\InvoicesApi
 
-List your invoices and download them as PDF.
+List invoices and download them as PDF.
 
 All URIs are relative to https://api-sandbox.cargoboard.com, except if the operation defines another base path.
 

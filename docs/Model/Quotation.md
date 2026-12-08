@@ -4,18 +4,18 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**product** | **string** | Shipment product. Possible values: DIRECT, EXPRESS, EXPRESS_8, EXPRESS_10, EXPRESS_12, EXPRESS_16, FIX, FIX_8, FIX_10, FIX_12, FIX_16, STANDARD. |
-**transport_type** | **string** | Transport type of order. Possible values GROUPAGE, PART_LOAD, DIRECT | [optional]
-**customer_order_code** | **string** | A code applied by customer that will appear on documents as CustomerOrderNo | [optional]
+**product** | **string** | Shipment product. |
+**transport_type** | **string** | &#x60;GROUPAGE&#x60;, &#x60;PART_LOAD&#x60; or &#x60;DIRECT&#x60;. | [optional]
+**customer_order_code** | **string** | Your own reference, e.g. a delivery note number. Appears on documents as customer order number. | [optional]
 **coupon_code** | **string** | A code applied by customer that will allow for special actions like discount etc. | [optional]
-**wants_export_declaration** | **bool** | A service where shipment will be declared for customs. Some customers do this by themselves and others book this option. This service should be only possible if shipment goes to, or comes from a country outside of the EU, like Great Britain, Norway, Switzerland. | [optional] [default to false]
+**wants_export_declaration** | **bool** | Cargoboard handles the export declaration. Only for shipments to or from non-EU countries (e.g. &#x60;CH&#x60;, &#x60;GB&#x60;, &#x60;NO&#x60;). | [optional] [default to false]
 **wants_climate_contribution** | **bool** | Climate contribution to reduce the negative environmental impact of this shipment. | [optional] [default to true]
 **wants_insurance** | **bool** | Cargoboard arranges transport insurance for this shipment. Requires &#x60;valueOfGoodsAmount&#x60;. | [optional] [default to false]
-**incoterm** | **string** | Incoterm - should always be STANDARD and if you ship to Switzerland, or UK it should be DAP | [optional]
+**incoterm** | **string** | Use &#x60;STANDARD&#x60;. For shipments to Switzerland or the UK use &#x60;DAP_CLEARED&#x60; or &#x60;DAP_UNCLEARED&#x60;. | [optional]
 **shipper** | [**\kruegge82\cargoboard\Model\ShipperQuotation**](ShipperQuotation.md) |  |
 **consignee** | [**\kruegge82\cargoboard\Model\ConsigneeQuotation**](ConsigneeQuotation.md) |  |
-**value_of_goods_amount** | **float** | Amount of money - value of goods for insurance or customs | [optional]
-**value_of_goods_currency** | **string** | Currency of value of goods. Possible values EUR | [optional]
+**value_of_goods_amount** | **float** | Declared value for insurance and customs, net: the total price your customer pays, including transport and other costs. Required with &#x60;wantsInsurance&#x60;. | [optional]
+**value_of_goods_currency** | **string** | Currency of &#x60;valueOfGoodsAmount&#x60;. Only &#x60;EUR&#x60;. | [optional]
 **lines** | [**\kruegge82\cargoboard\Model\LineQuotation[]**](LineQuotation.md) | Line for a product. |
 **id** | **string** |  | [optional]
 **status** | **string** | Status of order. Possible values INITIALIZED, CREATED, CANCELLED | [optional]
@@ -30,7 +30,7 @@ Name | Type | Description | Notes
 **placed_at** | **\DateTime** | Date of order placement | [optional]
 **created_at** | **\DateTime** | Date of creation of order | [optional]
 **updated_at** | **\DateTime** | Date of update of order | [optional]
-**truck_type** | **string** | Truck type of order. Possible values DIRECT_BUS_PLANE, DIRECT_BUS_PLANE_XXL, DIRECT_TRUCK_7_5, DIRECT_TRUCK_12, DIRECT_TRUCK_40 | [optional]
+**truck_type** | **string** | Vehicle used for direct loads, e.g. &#x60;DIRECT_BUS&#x60; or &#x60;DIRECT_TRUCK_40&#x60;. | [optional]
 **lines_weight** | **float** | Lines weight of quotation. | [optional]
 **lines_volume** | **float** | Lines volume of quotation. | [optional]
 **lines_pallet_bays** | **float** | Lines pallet bays of quotation. | [optional]

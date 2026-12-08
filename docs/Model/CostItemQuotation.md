@@ -4,11 +4,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**type** | **string** | Cost item type. Possible values: DANGEROUS_GOODS, PRIVATE_CUSTOMER, IMPORT_DUTIES, CONTACT_BEFORE_PICKUP, TAIL_LIFT_TRUCK, PREMIUM_DELIVERY, CONTACT_BEFORE_DELIVERY, PHONE_CALL_FROM_DRIVER_BEFORE_DELIVERY, PHONE_CALL_FROM_DRIVER_BEFORE_PICKUP, DELIVERY_WITHOUT_CONSIGNEE_PRESENCE, TRANSPORT_INSURANCE, EXPORT_DECLARATION, ADDITIONAL_PRODUCTS, PALLET_EXCHANGE, CLIMATE_NEUTRAL_SURCHARGE, SHIPMENT, FUEL_SURCHARGE, CUSTOMER_DISCOUNT, COUPON. |
-**subtype** | **string** | Cost item subtype. Possible values: PICKUP_ADVISE, DELIVERY_ADVISE, PHONE_CALL_FROM_DRIVER_BEFORE_PICKUP, PHONE_CALL_FROM_DRIVER_BEFORE_DELIVERY, TAIL_LIFT, TAIL_LIFT_PICKUP, TAIL_LIFT_DELIVERY, DELIVERY_WHITOUT_CONSIGNEE_PRESENCE, PREMIUM_DELIVERY, PRIVATE_CONSIGNEE, EXPRESS_16, EXPRESS_12, EXPRESS_10, EXPRESS_8, FIX_16, FIX_12, FIX_10, FIX_8, PICKUP_BEFORE_12, PICKUP_AFTER_12, DELIVERY_BEFORE_12, DELIVERY_AFTER_12, EXPORT_DECLARATION, IMPORT_DECLARATION. |
+**type** | **string** | Cost item type. |
+**subtype** | **string** | Detail of the cost item, or &#x60;null&#x60;. Examples: &#x60;PICKUP_ADVISE&#x60;, &#x60;TAIL_LIFT_DELIVERY&#x60;, &#x60;EXPRESS_12&#x60;, &#x60;FIX_10&#x60;, &#x60;TIME_SLOT_GROUPAGE_PARTNER&#x60;, &#x60;TIME_SLOT_CARGOBOARD_PREMIUM&#x60;, &#x60;TIME_SLOT_CUSTOMER&#x60;, &#x60;TIME_SLOT_CUSTOMER_PREMIUM&#x60;. New values can be added; don&#39;t fail on unknown ones. |
 **description** | **string** | Description for cost item. |
 **sell_price** | **float** |  |
-**currency** | **string** | Currency for price. Possible values: EUR. |
+**currency** | **string** | Currency for price. |
 **is_on_customer_invoice** | **bool** |  | [default to false]
 **vat** | **float** |  |
 

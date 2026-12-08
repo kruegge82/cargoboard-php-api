@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **amount** | **float** | Amount for price. | [optional]
-**currency** | **string** | Currency for price. Possible values: EUR. | [optional]
+**currency** | **string** | Currency for price. | [optional]
 **gross_amount** | **float** | Gross amount incl. VAT. | [optional]
 **vat_amount** | **float** | VAT amount. | [optional]
 **vat_abbreviation** | **string** | VAT abbreviation. | [optional]

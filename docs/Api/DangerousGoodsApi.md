@@ -1,6 +1,6 @@
 # kruegge82\cargoboard\DangerousGoodsApi
 
-Look up ADR master data for dangerous goods by UN number.
+Look up ADR master data by UN number.
 
 All URIs are relative to https://api-sandbox.cargoboard.com, except if the operation defines another base path.
 

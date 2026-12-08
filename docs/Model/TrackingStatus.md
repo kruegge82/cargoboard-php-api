@@ -5,7 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **originated_at** | **\DateTime** | Date and time when status event happened. |
-**code** | **string** | Status code of event. |
+**code** | **string** | Cargoboard status code, e.g. &#x60;50&#x60; &#x3D; delivered. New codes can be added; don&#39;t fail on unknown ones. See [Tracking](https://docs.cargoboard.com/reference/track-trace-shipment-status). |
 **message** | **string** | Message for the event. | [optional]
 **waiting_minutes** | **float** | Waiting time in minutes. | [optional]
 **emitted_by** | **string** | Id of executive partner | [optional]

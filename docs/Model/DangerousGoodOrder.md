@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 **points_multiplier** | **int** | ADR multiplier used to calculate the points. | [optional]
 **adr_version** | **string** | ADR version. Currently only &#x60;ADR2025&#x60; is supported. | [optional]
 **classification_code** | **string** | ADR classification code, e.g. &#x60;M4&#x60;. | [optional]
-**packaging_group** | **string** | ADR packing group, or &#x60;null&#x60; if none applies. | [optional]
+**packaging_group** | **string** | ADR packing group (&#x60;I&#x60;, &#x60;II&#x60;, &#x60;III&#x60;), or &#x60;null&#x60; if none applies. | [optional]
 **is_exempted_quantity** | **bool** | Transported as Excepted Quantity (EQ). | [optional]
 **is_limited_quantity** | **bool** | Transported as Limited Quantity (LQ). | [optional]
 **is_high_consequences_dangerous_good** | **bool** | High consequence dangerous goods. | [optional]

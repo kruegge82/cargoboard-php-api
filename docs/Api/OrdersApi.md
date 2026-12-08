@@ -1,6 +1,6 @@
 # kruegge82\cargoboard\OrdersApi
 
-Book, retrieve, cancel and track transport orders; print labels and order confirmations.
+Book shipments, print labels and confirmations, track and cancel orders.
 
 All URIs are relative to https://api-sandbox.cargoboard.com, except if the operation defines another base path.
 
