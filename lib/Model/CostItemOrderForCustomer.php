@@ -290,6 +290,7 @@ class CostItemOrderForCustomer implements ModelInterface, ArrayAccess, \JsonSeri
     public const TYPE_FUEL_SURCHARGE = 'FUEL_SURCHARGE';
     public const TYPE_CUSTOMER_DISCOUNT = 'CUSTOMER_DISCOUNT';
     public const TYPE_COUPON = 'COUPON';
+    public const TYPE_DELIVERY_TIME_SLOT = 'DELIVERY_TIME_SLOT';
     public const SUBTYPE_PALLET = 'PALLET';
     public const SUBTYPE_PICKUP_ADVISE = 'PICKUP_ADVISE';
     public const SUBTYPE_DELIVERY_ADVISE = 'DELIVERY_ADVISE';
@@ -344,6 +345,7 @@ class CostItemOrderForCustomer implements ModelInterface, ArrayAccess, \JsonSeri
             self::TYPE_FUEL_SURCHARGE,
             self::TYPE_CUSTOMER_DISCOUNT,
             self::TYPE_COUPON,
+            self::TYPE_DELIVERY_TIME_SLOT,
         ];
     }
 
