@@ -291,6 +291,7 @@ class CostItemOrderForCustomer implements ModelInterface, ArrayAccess, \JsonSeri
     public const TYPE_CUSTOMER_DISCOUNT = 'CUSTOMER_DISCOUNT';
     public const TYPE_COUPON = 'COUPON';
     public const TYPE_DELIVERY_TIME_SLOT = 'DELIVERY_TIME_SLOT';
+    public const TYPE_UNKNOWN_DEFAULT_OPEN_API = 'unknown_default_open_api';
     public const SUBTYPE_PALLET = 'PALLET';
     public const SUBTYPE_PICKUP_ADVISE = 'PICKUP_ADVISE';
     public const SUBTYPE_DELIVERY_ADVISE = 'DELIVERY_ADVISE';
@@ -316,7 +317,9 @@ class CostItemOrderForCustomer implements ModelInterface, ArrayAccess, \JsonSeri
     public const SUBTYPE_DELIVERY_AFTER_12 = 'DELIVERY_AFTER_12';
     public const SUBTYPE_EXPORT_DECLARATION = 'EXPORT_DECLARATION';
     public const SUBTYPE_IMPORT_DECLARATION = 'IMPORT_DECLARATION';
+    public const SUBTYPE_UNKNOWN_DEFAULT_OPEN_API = 'unknown_default_open_api';
     public const CURRENCY_EUR = 'EUR';
+    public const CURRENCY_UNKNOWN_DEFAULT_OPEN_API = 'unknown_default_open_api';
 
     /**
      * Gets allowable values of the enum
@@ -346,6 +349,7 @@ class CostItemOrderForCustomer implements ModelInterface, ArrayAccess, \JsonSeri
             self::TYPE_CUSTOMER_DISCOUNT,
             self::TYPE_COUPON,
             self::TYPE_DELIVERY_TIME_SLOT,
+            self::TYPE_UNKNOWN_DEFAULT_OPEN_API,
         ];
     }
 
@@ -382,6 +386,7 @@ class CostItemOrderForCustomer implements ModelInterface, ArrayAccess, \JsonSeri
             self::SUBTYPE_DELIVERY_AFTER_12,
             self::SUBTYPE_EXPORT_DECLARATION,
             self::SUBTYPE_IMPORT_DECLARATION,
+            self::SUBTYPE_UNKNOWN_DEFAULT_OPEN_API,
         ];
     }
 
@@ -394,6 +399,7 @@ class CostItemOrderForCustomer implements ModelInterface, ArrayAccess, \JsonSeri
     {
         return [
             self::CURRENCY_EUR,
+            self::CURRENCY_UNKNOWN_DEFAULT_OPEN_API,
         ];
     }
 
@@ -536,13 +542,7 @@ class CostItemOrderForCustomer implements ModelInterface, ArrayAccess, \JsonSeri
         }
         $allowedValues = $this->getTypeAllowableValues();
         if (!in_array($type, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'type', must be one of '%s'",
-                    $type,
-                    implode("', '", $allowedValues)
-                )
-            );
+            $type = self::TYPE_UNKNOWN_DEFAULT_OPEN_API;
         }
         $this->container['type'] = $type;
 
@@ -573,13 +573,7 @@ class CostItemOrderForCustomer implements ModelInterface, ArrayAccess, \JsonSeri
         }
         $allowedValues = $this->getSubtypeAllowableValues();
         if (!in_array($subtype, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'subtype', must be one of '%s'",
-                    $subtype,
-                    implode("', '", $allowedValues)
-                )
-            );
+            $subtype = self::SUBTYPE_UNKNOWN_DEFAULT_OPEN_API;
         }
         $this->container['subtype'] = $subtype;
 
@@ -664,13 +658,7 @@ class CostItemOrderForCustomer implements ModelInterface, ArrayAccess, \JsonSeri
         }
         $allowedValues = $this->getCurrencyAllowableValues();
         if (!in_array($currency, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'currency', must be one of '%s'",
-                    $currency,
-                    implode("', '", $allowedValues)
-                )
-            );
+            $currency = self::CURRENCY_UNKNOWN_DEFAULT_OPEN_API;
         }
         $this->container['currency'] = $currency;
 

@@ -387,6 +387,7 @@ class DangerousGoodOrder implements ModelInterface, ArrayAccess, \JsonSerializab
     public const RISK_ADDITIONAL1__9 = '9';
     public const RISK_ADDITIONAL1__9_A = '9A';
     public const RISK_ADDITIONAL1_LQ = 'LQ';
+    public const RISK_ADDITIONAL1_UNKNOWN_DEFAULT_OPEN_API = 'unknown_default_open_api';
     public const RISK_ADDITIONAL2__2_1 = '2.1';
     public const RISK_ADDITIONAL2__2_2 = '2.2';
     public const RISK_ADDITIONAL2__2_3 = '2.3';
@@ -401,6 +402,7 @@ class DangerousGoodOrder implements ModelInterface, ArrayAccess, \JsonSerializab
     public const RISK_ADDITIONAL2__9 = '9';
     public const RISK_ADDITIONAL2__9_A = '9A';
     public const RISK_ADDITIONAL2_LQ = 'LQ';
+    public const RISK_ADDITIONAL2_UNKNOWN_DEFAULT_OPEN_API = 'unknown_default_open_api';
     public const RISK_ADDITIONAL3__2_1 = '2.1';
     public const RISK_ADDITIONAL3__2_2 = '2.2';
     public const RISK_ADDITIONAL3__2_3 = '2.3';
@@ -415,6 +417,7 @@ class DangerousGoodOrder implements ModelInterface, ArrayAccess, \JsonSerializab
     public const RISK_ADDITIONAL3__9 = '9';
     public const RISK_ADDITIONAL3__9_A = '9A';
     public const RISK_ADDITIONAL3_LQ = 'LQ';
+    public const RISK_ADDITIONAL3_UNKNOWN_DEFAULT_OPEN_API = 'unknown_default_open_api';
     public const RISK_MAIN__2_1 = '2.1';
     public const RISK_MAIN__2_2 = '2.2';
     public const RISK_MAIN__2_3 = '2.3';
@@ -429,6 +432,7 @@ class DangerousGoodOrder implements ModelInterface, ArrayAccess, \JsonSerializab
     public const RISK_MAIN__9 = '9';
     public const RISK_MAIN__9_A = '9A';
     public const RISK_MAIN_LQ = 'LQ';
+    public const RISK_MAIN_UNKNOWN_DEFAULT_OPEN_API = 'unknown_default_open_api';
 
     /**
      * Gets allowable values of the enum
@@ -452,6 +456,7 @@ class DangerousGoodOrder implements ModelInterface, ArrayAccess, \JsonSerializab
             self::RISK_ADDITIONAL1__9,
             self::RISK_ADDITIONAL1__9_A,
             self::RISK_ADDITIONAL1_LQ,
+            self::RISK_ADDITIONAL1_UNKNOWN_DEFAULT_OPEN_API,
         ];
     }
 
@@ -477,6 +482,7 @@ class DangerousGoodOrder implements ModelInterface, ArrayAccess, \JsonSerializab
             self::RISK_ADDITIONAL2__9,
             self::RISK_ADDITIONAL2__9_A,
             self::RISK_ADDITIONAL2_LQ,
+            self::RISK_ADDITIONAL2_UNKNOWN_DEFAULT_OPEN_API,
         ];
     }
 
@@ -502,6 +508,7 @@ class DangerousGoodOrder implements ModelInterface, ArrayAccess, \JsonSerializab
             self::RISK_ADDITIONAL3__9,
             self::RISK_ADDITIONAL3__9_A,
             self::RISK_ADDITIONAL3_LQ,
+            self::RISK_ADDITIONAL3_UNKNOWN_DEFAULT_OPEN_API,
         ];
     }
 
@@ -527,6 +534,7 @@ class DangerousGoodOrder implements ModelInterface, ArrayAccess, \JsonSerializab
             self::RISK_MAIN__9,
             self::RISK_MAIN__9_A,
             self::RISK_MAIN_LQ,
+            self::RISK_MAIN_UNKNOWN_DEFAULT_OPEN_API,
         ];
     }
 
@@ -961,13 +969,7 @@ class DangerousGoodOrder implements ModelInterface, ArrayAccess, \JsonSerializab
         }
         $allowedValues = $this->getRiskAdditional1AllowableValues();
         if (!in_array($risk_additional1, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'risk_additional1', must be one of '%s'",
-                    $risk_additional1,
-                    implode("', '", $allowedValues)
-                )
-            );
+            $risk_additional1 = self::RISK_ADDITIONAL1_UNKNOWN_DEFAULT_OPEN_API;
         }
         $this->container['risk_additional1'] = $risk_additional1;
 
@@ -998,13 +1000,7 @@ class DangerousGoodOrder implements ModelInterface, ArrayAccess, \JsonSerializab
         }
         $allowedValues = $this->getRiskAdditional2AllowableValues();
         if (!in_array($risk_additional2, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'risk_additional2', must be one of '%s'",
-                    $risk_additional2,
-                    implode("', '", $allowedValues)
-                )
-            );
+            $risk_additional2 = self::RISK_ADDITIONAL2_UNKNOWN_DEFAULT_OPEN_API;
         }
         $this->container['risk_additional2'] = $risk_additional2;
 
@@ -1035,13 +1031,7 @@ class DangerousGoodOrder implements ModelInterface, ArrayAccess, \JsonSerializab
         }
         $allowedValues = $this->getRiskAdditional3AllowableValues();
         if (!in_array($risk_additional3, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'risk_additional3', must be one of '%s'",
-                    $risk_additional3,
-                    implode("', '", $allowedValues)
-                )
-            );
+            $risk_additional3 = self::RISK_ADDITIONAL3_UNKNOWN_DEFAULT_OPEN_API;
         }
         $this->container['risk_additional3'] = $risk_additional3;
 
@@ -1099,13 +1089,7 @@ class DangerousGoodOrder implements ModelInterface, ArrayAccess, \JsonSerializab
         }
         $allowedValues = $this->getRiskMainAllowableValues();
         if (!in_array($risk_main, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'risk_main', must be one of '%s'",
-                    $risk_main,
-                    implode("', '", $allowedValues)
-                )
-            );
+            $risk_main = self::RISK_MAIN_UNKNOWN_DEFAULT_OPEN_API;
         }
         $this->container['risk_main'] = $risk_main;
 

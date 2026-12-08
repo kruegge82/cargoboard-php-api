@@ -254,6 +254,7 @@ class Price implements ModelInterface, ArrayAccess, \JsonSerializable
     }
 
     public const CURRENCY_EUR = 'EUR';
+    public const CURRENCY_UNKNOWN_DEFAULT_OPEN_API = 'unknown_default_open_api';
 
     /**
      * Gets allowable values of the enum
@@ -264,6 +265,7 @@ class Price implements ModelInterface, ArrayAccess, \JsonSerializable
     {
         return [
             self::CURRENCY_EUR,
+            self::CURRENCY_UNKNOWN_DEFAULT_OPEN_API,
         ];
     }
 
@@ -391,13 +393,7 @@ class Price implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         $allowedValues = $this->getCurrencyAllowableValues();
         if (!in_array($currency, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'currency', must be one of '%s'",
-                    $currency,
-                    implode("', '", $allowedValues)
-                )
-            );
+            $currency = self::CURRENCY_UNKNOWN_DEFAULT_OPEN_API;
         }
         $this->container['currency'] = $currency;
 

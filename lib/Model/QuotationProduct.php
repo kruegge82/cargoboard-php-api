@@ -325,11 +325,13 @@ class QuotationProduct implements ModelInterface, ArrayAccess, \JsonSerializable
     public const PRODUCT_FIX_12 = 'FIX_12';
     public const PRODUCT_FIX_16 = 'FIX_16';
     public const PRODUCT_STANDARD = 'STANDARD';
+    public const PRODUCT_UNKNOWN_DEFAULT_OPEN_API = 'unknown_default_open_api';
     public const TRUCK_TYPE_DIRECT_BUS_PLANE = 'DIRECT_BUS_PLANE';
     public const TRUCK_TYPE_DIRECT_BUS_PLANE_XXL = 'DIRECT_BUS_PLANE_XXL';
     public const TRUCK_TYPE_DIRECT_TRUCK_7_5 = 'DIRECT_TRUCK_7_5';
     public const TRUCK_TYPE_DIRECT_TRUCK_12 = 'DIRECT_TRUCK_12';
     public const TRUCK_TYPE_DIRECT_TRUCK_40 = 'DIRECT_TRUCK_40';
+    public const TRUCK_TYPE_UNKNOWN_DEFAULT_OPEN_API = 'unknown_default_open_api';
 
     /**
      * Gets allowable values of the enum
@@ -351,6 +353,7 @@ class QuotationProduct implements ModelInterface, ArrayAccess, \JsonSerializable
             self::PRODUCT_FIX_12,
             self::PRODUCT_FIX_16,
             self::PRODUCT_STANDARD,
+            self::PRODUCT_UNKNOWN_DEFAULT_OPEN_API,
         ];
     }
 
@@ -367,6 +370,7 @@ class QuotationProduct implements ModelInterface, ArrayAccess, \JsonSerializable
             self::TRUCK_TYPE_DIRECT_TRUCK_7_5,
             self::TRUCK_TYPE_DIRECT_TRUCK_12,
             self::TRUCK_TYPE_DIRECT_TRUCK_40,
+            self::TRUCK_TYPE_UNKNOWN_DEFAULT_OPEN_API,
         ];
     }
 
@@ -543,13 +547,7 @@ class QuotationProduct implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         $allowedValues = $this->getProductAllowableValues();
         if (!in_array($product, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'product', must be one of '%s'",
-                    $product,
-                    implode("', '", $allowedValues)
-                )
-            );
+            $product = self::PRODUCT_UNKNOWN_DEFAULT_OPEN_API;
         }
         $this->container['product'] = $product;
 
@@ -580,13 +578,7 @@ class QuotationProduct implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         $allowedValues = $this->getTruckTypeAllowableValues();
         if (!in_array($truck_type, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'truck_type', must be one of '%s'",
-                    $truck_type,
-                    implode("', '", $allowedValues)
-                )
-            );
+            $truck_type = self::TRUCK_TYPE_UNKNOWN_DEFAULT_OPEN_API;
         }
         $this->container['truck_type'] = $truck_type;
 

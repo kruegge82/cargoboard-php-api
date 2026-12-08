@@ -313,6 +313,7 @@ class ConsigneeQuotation implements ModelInterface, ArrayAccess, \JsonSerializab
     public const UNLOADING_TYPE_LIFTING_PLATFORM_OR_TAIL_LIFT_TRUCK = 'LIFTING_PLATFORM_OR_TAIL_LIFT_TRUCK';
     public const UNLOADING_TYPE_TRUCK_MOUNTED_FORKLIFT = 'TRUCK_MOUNTED_FORKLIFT';
     public const UNLOADING_TYPE_MANUAL_BY_HAND = 'MANUAL_BY_HAND';
+    public const UNLOADING_TYPE_UNKNOWN_DEFAULT_OPEN_API = 'unknown_default_open_api';
 
     /**
      * Gets allowable values of the enum
@@ -328,6 +329,7 @@ class ConsigneeQuotation implements ModelInterface, ArrayAccess, \JsonSerializab
             self::UNLOADING_TYPE_LIFTING_PLATFORM_OR_TAIL_LIFT_TRUCK,
             self::UNLOADING_TYPE_TRUCK_MOUNTED_FORKLIFT,
             self::UNLOADING_TYPE_MANUAL_BY_HAND,
+            self::UNLOADING_TYPE_UNKNOWN_DEFAULT_OPEN_API,
         ];
     }
 
@@ -791,13 +793,7 @@ class ConsigneeQuotation implements ModelInterface, ArrayAccess, \JsonSerializab
         }
         $allowedValues = $this->getUnloadingTypeAllowableValues();
         if (!in_array($unloading_type, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'unloading_type', must be one of '%s'",
-                    $unloading_type,
-                    implode("', '", $allowedValues)
-                )
-            );
+            $unloading_type = self::UNLOADING_TYPE_UNKNOWN_DEFAULT_OPEN_API;
         }
         $this->container['unloading_type'] = $unloading_type;
 

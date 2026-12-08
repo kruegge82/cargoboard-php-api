@@ -285,6 +285,7 @@ class NeutralData implements ModelInterface, ArrayAccess, \JsonSerializable
     public const COUNTRY_CODE_SI = 'SI';
     public const COUNTRY_CODE_SK = 'SK';
     public const COUNTRY_CODE_TR = 'TR';
+    public const COUNTRY_CODE_UNKNOWN_DEFAULT_OPEN_API = 'unknown_default_open_api';
 
     /**
      * Gets allowable values of the enum
@@ -326,6 +327,7 @@ class NeutralData implements ModelInterface, ArrayAccess, \JsonSerializable
             self::COUNTRY_CODE_SI,
             self::COUNTRY_CODE_SK,
             self::COUNTRY_CODE_TR,
+            self::COUNTRY_CODE_UNKNOWN_DEFAULT_OPEN_API,
         ];
     }
 
@@ -468,13 +470,7 @@ class NeutralData implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         $allowedValues = $this->getCountryCodeAllowableValues();
         if (!in_array($country_code, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'country_code', must be one of '%s'",
-                    $country_code,
-                    implode("', '", $allowedValues)
-                )
-            );
+            $country_code = self::COUNTRY_CODE_UNKNOWN_DEFAULT_OPEN_API;
         }
         $this->container['country_code'] = $country_code;
 

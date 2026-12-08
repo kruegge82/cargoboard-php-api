@@ -260,6 +260,7 @@ class TrackingStep implements ModelInterface, ArrayAccess, \JsonSerializable
     public const TYPE_UNLOADED = 'UNLOADED';
     public const TYPE_ON_A_WAY_TO_CONSIGNEE = 'ON_A_WAY_TO_CONSIGNEE';
     public const TYPE_DELIVERED = 'DELIVERED';
+    public const TYPE_UNKNOWN_DEFAULT_OPEN_API = 'unknown_default_open_api';
     public const CODE__5_X0 = '5X0';
     public const CODE__1 = '-1';
     public const CODE__00 = '00';
@@ -711,10 +712,12 @@ class TrackingStep implements ModelInterface, ArrayAccess, \JsonSerializable
     public const CODE__997 = '997';
     public const CODE__998 = '998';
     public const CODE__999 = '999';
+    public const CODE_UNKNOWN_DEFAULT_OPEN_API = 'unknown_default_open_api';
     public const STATUS_SUCCESS = 'SUCCESS';
     public const STATUS_WARNING = 'WARNING';
     public const STATUS_PENDING = 'PENDING';
     public const STATUS_NO_STATUS = 'NO_STATUS';
+    public const STATUS_UNKNOWN_DEFAULT_OPEN_API = 'unknown_default_open_api';
 
     /**
      * Gets allowable values of the enum
@@ -731,6 +734,7 @@ class TrackingStep implements ModelInterface, ArrayAccess, \JsonSerializable
             self::TYPE_UNLOADED,
             self::TYPE_ON_A_WAY_TO_CONSIGNEE,
             self::TYPE_DELIVERED,
+            self::TYPE_UNKNOWN_DEFAULT_OPEN_API,
         ];
     }
 
@@ -1193,6 +1197,7 @@ class TrackingStep implements ModelInterface, ArrayAccess, \JsonSerializable
             self::CODE__997,
             self::CODE__998,
             self::CODE__999,
+            self::CODE_UNKNOWN_DEFAULT_OPEN_API,
         ];
     }
 
@@ -1208,6 +1213,7 @@ class TrackingStep implements ModelInterface, ArrayAccess, \JsonSerializable
             self::STATUS_WARNING,
             self::STATUS_PENDING,
             self::STATUS_NO_STATUS,
+            self::STATUS_UNKNOWN_DEFAULT_OPEN_API,
         ];
     }
 
@@ -1359,13 +1365,7 @@ class TrackingStep implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         $allowedValues = $this->getTypeAllowableValues();
         if (!in_array($type, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'type', must be one of '%s'",
-                    $type,
-                    implode("', '", $allowedValues)
-                )
-            );
+            $type = self::TYPE_UNKNOWN_DEFAULT_OPEN_API;
         }
         $this->container['type'] = $type;
 
@@ -1396,13 +1396,7 @@ class TrackingStep implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         $allowedValues = $this->getCodeAllowableValues();
         if (!in_array($code, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'code', must be one of '%s'",
-                    $code,
-                    implode("', '", $allowedValues)
-                )
-            );
+            $code = self::CODE_UNKNOWN_DEFAULT_OPEN_API;
         }
         $this->container['code'] = $code;
 
@@ -1433,13 +1427,7 @@ class TrackingStep implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         $allowedValues = $this->getStatusAllowableValues();
         if (!in_array($status, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'status', must be one of '%s'",
-                    $status,
-                    implode("', '", $allowedValues)
-                )
-            );
+            $status = self::STATUS_UNKNOWN_DEFAULT_OPEN_API;
         }
         $this->container['status'] = $status;
 

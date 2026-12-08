@@ -770,6 +770,7 @@ class TrackingStatus implements ModelInterface, ArrayAccess, \JsonSerializable
     public const CODE__997 = '997';
     public const CODE__998 = '998';
     public const CODE__999 = '999';
+    public const CODE_UNKNOWN_DEFAULT_OPEN_API = 'unknown_default_open_api';
 
     /**
      * Gets allowable values of the enum
@@ -1230,6 +1231,7 @@ class TrackingStatus implements ModelInterface, ArrayAccess, \JsonSerializable
             self::CODE__997,
             self::CODE__998,
             self::CODE__999,
+            self::CODE_UNKNOWN_DEFAULT_OPEN_API,
         ];
     }
 
@@ -1374,13 +1376,7 @@ class TrackingStatus implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         $allowedValues = $this->getCodeAllowableValues();
         if (!in_array($code, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'code', must be one of '%s'",
-                    $code,
-                    implode("', '", $allowedValues)
-                )
-            );
+            $code = self::CODE_UNKNOWN_DEFAULT_OPEN_API;
         }
         $this->container['code'] = $code;
 

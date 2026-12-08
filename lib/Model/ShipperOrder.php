@@ -301,6 +301,7 @@ class ShipperOrder implements ModelInterface, ArrayAccess, \JsonSerializable
     public const LOADING_TYPE_LIFTING_PLATFORM_OR_TAIL_LIFT_TRUCK = 'LIFTING_PLATFORM_OR_TAIL_LIFT_TRUCK';
     public const LOADING_TYPE_TRUCK_MOUNTED_FORKLIFT = 'TRUCK_MOUNTED_FORKLIFT';
     public const LOADING_TYPE_MANUAL_BY_HAND = 'MANUAL_BY_HAND';
+    public const LOADING_TYPE_UNKNOWN_DEFAULT_OPEN_API = 'unknown_default_open_api';
 
     /**
      * Gets allowable values of the enum
@@ -316,6 +317,7 @@ class ShipperOrder implements ModelInterface, ArrayAccess, \JsonSerializable
             self::LOADING_TYPE_LIFTING_PLATFORM_OR_TAIL_LIFT_TRUCK,
             self::LOADING_TYPE_TRUCK_MOUNTED_FORKLIFT,
             self::LOADING_TYPE_MANUAL_BY_HAND,
+            self::LOADING_TYPE_UNKNOWN_DEFAULT_OPEN_API,
         ];
     }
 
@@ -672,13 +674,7 @@ class ShipperOrder implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         $allowedValues = $this->getLoadingTypeAllowableValues();
         if (!in_array($loading_type, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'loading_type', must be one of '%s'",
-                    $loading_type,
-                    implode("', '", $allowedValues)
-                )
-            );
+            $loading_type = self::LOADING_TYPE_UNKNOWN_DEFAULT_OPEN_API;
         }
         $this->container['loading_type'] = $loading_type;
 

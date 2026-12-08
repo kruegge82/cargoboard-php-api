@@ -505,9 +505,11 @@ class OrderForCustomer implements ModelInterface, ArrayAccess, \JsonSerializable
     public const PRODUCT_FIX_12 = 'FIX_12';
     public const PRODUCT_FIX_16 = 'FIX_16';
     public const PRODUCT_STANDARD = 'STANDARD';
+    public const PRODUCT_UNKNOWN_DEFAULT_OPEN_API = 'unknown_default_open_api';
     public const INCOTERM_STANDARD = 'STANDARD';
     public const INCOTERM_DAP_CLEARED = 'DAP_CLEARED';
     public const INCOTERM_DAP_UNCLEARED = 'DAP_UNCLEARED';
+    public const INCOTERM_UNKNOWN_DEFAULT_OPEN_API = 'unknown_default_open_api';
 
     /**
      * Gets allowable values of the enum
@@ -529,6 +531,7 @@ class OrderForCustomer implements ModelInterface, ArrayAccess, \JsonSerializable
             self::PRODUCT_FIX_12,
             self::PRODUCT_FIX_16,
             self::PRODUCT_STANDARD,
+            self::PRODUCT_UNKNOWN_DEFAULT_OPEN_API,
         ];
     }
 
@@ -543,6 +546,7 @@ class OrderForCustomer implements ModelInterface, ArrayAccess, \JsonSerializable
             self::INCOTERM_STANDARD,
             self::INCOTERM_DAP_CLEARED,
             self::INCOTERM_DAP_UNCLEARED,
+            self::INCOTERM_UNKNOWN_DEFAULT_OPEN_API,
         ];
     }
 
@@ -704,13 +708,7 @@ class OrderForCustomer implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         $allowedValues = $this->getProductAllowableValues();
         if (!in_array($product, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'product', must be one of '%s'",
-                    $product,
-                    implode("', '", $allowedValues)
-                )
-            );
+            $product = self::PRODUCT_UNKNOWN_DEFAULT_OPEN_API;
         }
         $this->container['product'] = $product;
 
@@ -903,13 +901,7 @@ class OrderForCustomer implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         $allowedValues = $this->getIncotermAllowableValues();
         if (!in_array($incoterm, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'incoterm', must be one of '%s'",
-                    $incoterm,
-                    implode("', '", $allowedValues)
-                )
-            );
+            $incoterm = self::INCOTERM_UNKNOWN_DEFAULT_OPEN_API;
         }
         $this->container['incoterm'] = $incoterm;
 

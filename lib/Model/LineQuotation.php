@@ -376,6 +376,7 @@ class LineQuotation implements ModelInterface, ArrayAccess, \JsonSerializable
     public const UNIT_PACKAGE_TYPE_DIRECT_BUS_TL = 'DIRECT_BUS_TL';
     public const UNIT_PACKAGE_TYPE_DIRECT_TRUCK_7_5_TL = 'DIRECT_TRUCK_7_5_TL';
     public const UNIT_PACKAGE_TYPE_DIRECT_TRUCK_12_TL = 'DIRECT_TRUCK_12_TL';
+    public const UNIT_PACKAGE_TYPE_UNKNOWN_DEFAULT_OPEN_API = 'unknown_default_open_api';
 
     /**
      * Gets allowable values of the enum
@@ -460,6 +461,7 @@ class LineQuotation implements ModelInterface, ArrayAccess, \JsonSerializable
             self::UNIT_PACKAGE_TYPE_DIRECT_BUS_TL,
             self::UNIT_PACKAGE_TYPE_DIRECT_TRUCK_7_5_TL,
             self::UNIT_PACKAGE_TYPE_DIRECT_TRUCK_12_TL,
+            self::UNIT_PACKAGE_TYPE_UNKNOWN_DEFAULT_OPEN_API,
         ];
     }
 
@@ -690,13 +692,7 @@ class LineQuotation implements ModelInterface, ArrayAccess, \JsonSerializable
         }
         $allowedValues = $this->getUnitPackageTypeAllowableValues();
         if (!in_array($unit_package_type, $allowedValues, true)) {
-            throw new \InvalidArgumentException(
-                sprintf(
-                    "Invalid value '%s' for 'unit_package_type', must be one of '%s'",
-                    $unit_package_type,
-                    implode("', '", $allowedValues)
-                )
-            );
+            $unit_package_type = self::UNIT_PACKAGE_TYPE_UNKNOWN_DEFAULT_OPEN_API;
         }
         $this->container['unit_package_type'] = $unit_package_type;
 
